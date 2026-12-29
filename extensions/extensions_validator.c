@@ -24,7 +24,7 @@ static inline s_validate_result_t validate_I_extension() {
                "fence"
                : [dest] "=m"(val)
                :
-               : "t0", "t1", "t2", "t3", "t4", "t5", "t6");
+               : "t0", "t1", "t2", "t3", "t4", "t5", "t6", "memory");
 
   return result;
 }
@@ -47,7 +47,7 @@ static inline s_validate_result_t validate_M_extension() {
                "fence"
                : [dest] "=m"(val)
                :
-               : "t0", "t1", "t2", "t3", "t4", "t5");
+               : "t0", "t1", "t2", "t3", "t4", "t5", "memory");
 
   return result;
 }
@@ -70,7 +70,7 @@ static inline s_validate_result_t validate_F_extension() {
                "fence"
                : [dest] "=m"(c)
                : [src1] "m"(a), [src2] "m"(b)
-               : "f0", "f1", "f2", "f3", "f4", "f5");
+               : "f0", "f1", "f2", "f3", "f4", "f5", "memory");
 
   return result;
 }
@@ -93,7 +93,7 @@ static inline s_validate_result_t validate_D_extension() {
                "fence"
                : [dest] "=m"(c)
                : [src1] "m"(a), [src2] "m"(b)
-               : "f0", "f1", "f2", "f3", "f4", "f5");
+               : "f0", "f1", "f2", "f3", "f4", "f5", "memory");
 
   return result;
 }
@@ -187,7 +187,7 @@ static inline s_validate_result_t validate_Zifencei_extension() {
                "fence"
                :
                :
-               :);
+               : "memory");
 
   return result;
 }
@@ -206,7 +206,7 @@ static inline s_validate_result_t validate_Zicsr_extension() {
                "fence"
                : [dest] "=m"(csr)
                :
-               : "t0", "t1");
+               : "t0", "t1", "memory");
 
   return result;
 }
@@ -254,7 +254,7 @@ static inline s_validate_result_t validate_B_extension() {
                "fence"
                : [dest] "=m"(val)
                :
-               : "t0", "t1", "t2", "t3", "t4", "t5", "t6");
+               : "t0", "t1", "t2", "t3", "t4", "t5", "t6", "memory");
 
   return result;
 }
