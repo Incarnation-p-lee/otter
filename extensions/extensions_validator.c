@@ -24,7 +24,7 @@ static inline s_validate_result_t validate_I_extension() {
                "fence"
                : [dest] "=m"(val)
                :
-               :);
+               : "t0", "t1", "t2", "t3", "t4", "t5", "t6");
 
   return result;
 }
@@ -47,7 +47,7 @@ static inline s_validate_result_t validate_M_extension() {
                "fence"
                : [dest] "=m"(val)
                :
-               :);
+               : "t0", "t1", "t2", "t3", "t4", "t5");
 
   return result;
 }
@@ -70,7 +70,7 @@ static inline s_validate_result_t validate_F_extension() {
                "fence"
                : [dest] "=m"(c)
                : [src1] "m"(a), [src2] "m"(b)
-               :);
+               : "f0", "f1", "f2", "f3", "f4", "f5");
 
   return result;
 }
@@ -93,7 +93,7 @@ static inline s_validate_result_t validate_D_extension() {
                "fence"
                : [dest] "=m"(c)
                : [src1] "m"(a), [src2] "m"(b)
-               :);
+               : "f0", "f1", "f2", "f3", "f4", "f5");
 
   return result;
 }
@@ -119,13 +119,13 @@ static inline s_validate_result_t validate_A_extension() {
                "fence"
                : [dest] "=m"(c)
                : [src1] "r"(&a), [src2] "r"(&b)
-               :);
+               : "t0", "t1", "t2", "t3", "t4", "t5", "memory");
 
   return result;
 }
 
 static inline s_validate_result_t validate_C_extension() {
-  uint64 val;
+  uint64 val = 0;
   s_validate_result_t result = {
       true,
       "C",
@@ -134,30 +134,32 @@ static inline s_validate_result_t validate_C_extension() {
 
   asm volatile("c.lui      a0, 0xf\n\t"
                "auipc      a1, 0x11\n\t"
-               "c.mv       a2, t0\n\t"
+               "c.li       a2, 0x1\n\t"
+               "c.mv       a4, %[dest]\n\t"
                "c.andi     a3, 0xa\n\t"
                "c.xor      a3, a1\n\t"
                "c.add      a2, a0\n\t"
                "c.sub      a3, a2\n\t"
                "c.slli     a3, 0x3\n\t"
-               "c.sd       a3, (%[dest])\n\t"
+               "c.sd       a3, (a4)\n\t"
                "fence"
-               : [dest] "=r"(val)
                :
-               : "a0", "a1", "a2", "a3");
+               : [dest] "r"(&val)
+               : "a0", "a1", "a2", "a3", "a4", "memory");
 
   return result;
 }
 
 static inline s_validate_result_t validate_V_extension() {
-  uint64 a[4], b[4], c[4];
+  uint64 a[4] = {1, 2, 3, 4}, b[4] = {5, 6, 7, 8}, c[4] = {0};
   s_validate_result_t result = {
       true,
       "V",
       "Extension V is Supported",
   };
 
-  asm volatile("vsetvli    t1, t0, e64, m1, ta, ma\n\t"
+  asm volatile("li         t0, 4\n\t"
+               "vsetvli    t1, t0, e64, m1, ta, ma\n\t"
                "vle64.v    v1, (%[src1])\n\t"
                "vle64.v    v2, (%[src2])\n\t"
                "vadd.vv    v3, v2, v1\n\t"
@@ -169,7 +171,7 @@ static inline s_validate_result_t validate_V_extension() {
                "fence"
                :
                : [src1] "r"(a), [src2] "r"(b), [src3] "r"(c)
-               :);
+               : "t0", "t1", "v1", "v2", "v3", "v4", "v5", "v6", "v7", "memory");
 
   return result;
 }
@@ -204,7 +206,7 @@ static inline s_validate_result_t validate_Zicsr_extension() {
                "fence"
                : [dest] "=m"(csr)
                :
-               :);
+               : "t0", "t1");
 
   return result;
 }
@@ -252,7 +254,7 @@ static inline s_validate_result_t validate_B_extension() {
                "fence"
                : [dest] "=m"(val)
                :
-               :);
+               : "t0", "t1", "t2", "t3", "t4", "t5", "t6");
 
   return result;
 }
